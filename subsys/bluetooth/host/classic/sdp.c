@@ -1474,7 +1474,7 @@ void bt_sdp_init(struct bt_dev *hdev)
 	hdev->sdp_ctx = &sdp_ctx_pool[hdev->dev_id];
 	memset(hdev->sdp_ctx, 0, sizeof(*hdev->sdp_ctx));
 
-	res = bt_l2cap_br_server_register_mc(hdev->dev_id, &server);
+	res = bt_l2cap_br_register_builtin(hdev, &server);
 	if (res) {
 		LOG_ERR("L2CAP server registration failed with error %d", res);
 	}

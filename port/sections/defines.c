@@ -155,7 +155,7 @@ extern struct net_buf_pool prep_pool;
 extern struct net_buf_pool att_pool;
 extern struct net_buf_pool acl_in_pool;
 extern struct net_buf_pool acl_tx_pool;
-struct net_buf_pool dummy_pool;
+extern struct net_buf_pool rfcomm_tx_pool; /* openvela SPP SAL */
 // extern struct net_buf_pool a2dp_tx_pool; // for Zephyr shell
 extern struct net_buf_pool bt_a2dp_tx_pool; // for openvela sal
 
@@ -212,9 +212,9 @@ struct net_buf_pool *_net_buf_pool_list[] = {
 #if defined(CONFIG_BT_A2DP_SOURCE)
 	&bt_a2dp_tx_pool,
 #endif /* CONFIG_BT_A2DP_SOURCE */
-#if defined(CONFIG_BT_RFCOMM)
-	&dummy_pool,
-#endif /* CONFIG_BT_RFCOMM */
+#if defined(CONFIG_BT_RFCOMM) && defined(CONFIG_BLUETOOTH_SPP) && defined(CONFIG_BLUETOOTH_STACK_BREDR_ZBLUE)
+	&rfcomm_tx_pool,
+#endif
 #if defined(CONFIG_BT_HFP_HF)
 	&hf_pool,
 #endif /* CONFIG_BT_HFP_HF */

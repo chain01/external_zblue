@@ -673,7 +673,7 @@ int bt_avctp_server_register(struct bt_avctp_server *server)
 	k_sem_take(&avctp_lock, K_FOREVER);
 
 	if (sys_slist_find(&avctp_l2cap_server, &server->node, NULL)) {
-		LOG_WRN("L2CAP server has been registered");
+		LOG_DBG("L2CAP server has been registered");
 		k_sem_give(&avctp_lock);
 		return -EEXIST;
 	}

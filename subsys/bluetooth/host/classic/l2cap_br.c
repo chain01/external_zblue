@@ -1187,6 +1187,18 @@ static void l2cap_br_conf_rsp(struct bt_l2cap_br *l2cap, uint8_t ident,
 	}
 }
 
+/* Built-in servers outlive an adapter power cycle. A different owner
+ * of the same PSM must still be rejected by the public registration API.
+ */
+int bt_l2cap_br_register_builtin(struct bt_dev *hdev, struct bt_l2cap_server *server)
+{
+	if (l2cap_br_server_lookup_psm(hdev, server->psm) == server) {
+		return 0;
+	}
+
+	return bt_l2cap_br_server_register_mc(hdev->dev_id, server);
+}
+
 int bt_l2cap_br_server_register_mc(uint8_t dev_id, struct bt_l2cap_server *server)
 {
 	struct bt_dev *hdev = bt_dev_get(dev_id);

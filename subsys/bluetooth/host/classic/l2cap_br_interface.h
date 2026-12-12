@@ -21,6 +21,7 @@ struct bt_l2cap_br_fixed_chan {
 
 /* Initialize BR/EDR L2CAP signal layer */
 void bt_l2cap_br_init(struct bt_dev *hdev);
+int bt_l2cap_br_register_builtin(struct bt_dev *hdev, struct bt_l2cap_server *server);
 
 /* Notify BR/EDR L2CAP channels about established new ACL connection */
 void bt_l2cap_br_connected(struct bt_conn *conn);

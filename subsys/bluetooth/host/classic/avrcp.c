@@ -2939,7 +2939,7 @@ int bt_avrcp_init(void)
 	avctp_server.l2cap.psm = BT_L2CAP_PSM_AVRCP;
 	avctp_server.accept = avrcp_accept;
 	err = bt_avctp_server_register(&avctp_server);
-	if (err < 0) {
+	if (err < 0 && err != -EEXIST) {
 		LOG_ERR("AVRCP registration failed");
 		return err;
 	}
@@ -2948,7 +2948,7 @@ int bt_avrcp_init(void)
 	avctp_browsing_server.l2cap.psm = BT_L2CAP_PSM_AVRCP_BROWSING;
 	avctp_browsing_server.accept = avrcp_browsing_accept;
 	err = bt_avctp_server_register(&avctp_browsing_server);
-	if (err < 0) {
+	if (err < 0 && err != -EEXIST) {
 		LOG_ERR("AVRCP browsing registration failed");
 		return err;
 	}

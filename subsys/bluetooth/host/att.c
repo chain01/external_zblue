@@ -4215,7 +4215,7 @@ void bt_att_over_br_init(struct bt_dev *hdev)
 	sys_slist_init(&hdev->att_ctx->conn_cbs);
 
 	/* register ATT BR l2cap server. */
-	err = bt_l2cap_br_server_register(&att_br_l2cap);
+	err = bt_l2cap_br_register_builtin(hdev, &att_br_l2cap);
 	if (err < 0) {
 		LOG_ERR("ATT BR Server registration failed %d", err);
 	}
